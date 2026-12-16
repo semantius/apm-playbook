@@ -3,10 +3,10 @@ name: apm-playbook
 description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build a free APM, application portfolio, application
-  rationalization, app portfolio or keep fix or retire applications system, in
-  any wording. Typical entities: Enterprise Application, Technology Platform,
-  Application Interface, Business Capability Map, Technology Fit Assessment,
-  Application Total Cost of Ownership, Application Value Score.
+  rationalization or app portfolio system, in any wording. Typical entities:
+  Enterprise Application, Technology Platform, Application Interface, Business
+  Capability Map, Technology Fit Assessment, Application Total Cost of
+  Ownership, Application Value Score.
 dependencies:
   - use-semantius
 ---
