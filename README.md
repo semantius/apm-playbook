@@ -40,6 +40,18 @@ After installation, instruct your agent to build the module:
 Build my Application Portfolio Management (APM) module with Semantius.
 ```
 
+Add your details to customize the system, for example:
+
+```
+Build my Application Portfolio Management (APM) module with Semantius, with
+license and subscription costs and budget planning per application.
+```
+
+```
+Build my Application Portfolio Management (APM) module with Semantius,
+tracking AI agents and copilots as portfolio items with owners and costs.
+```
+
 Your agent checks what already exists on your Semantius instance,
 proposes the model in short form for your challenge, then builds the
 approved model. You need a Semantius instance — the free tier is
