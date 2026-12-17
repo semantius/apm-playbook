@@ -1,11 +1,11 @@
 # APM Playbook
 
-Free Application Portfolio Management (APM) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: enterprise application, technology platform, application interface, business capability map, and more.
+Free Application Portfolio Management (APM) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: Enterprise Application, Technology Platform, Application Interface, Business Capability Map, and more.
 
 See every application you run, score what it is worth, and decide what to keep, fix, or retire. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform — free tier, or self-host it and keep your data. No
-per-seat APM license, no vendor pipeline you cannot change: the
+per-seat APM license, no vendor lock-in: the
 records, rules and permissions are yours.
 
 ## What you get
