@@ -32,7 +32,7 @@ Ownership, Application Value Score.
 ## Procedure
 
 1. **Install check.** Tell the user "Checking environment and
-   updating skills…" — it takes a few seconds. Then, from this
+   updating skills…" — can take ten seconds or so. Then, from this
    skill's directory, run `bun scripts/check-install.ts`. It updates use-semantius and
    this playbook via `npx skills` when available (so this run
    uses the latest versions), then verifies install provenance,
@@ -42,7 +42,8 @@ Ownership, Application Value Score.
    the update may have changed either. CLI currency per use-semantius
    docs; outdated means warn, never stop; no network, skip
    silently.
-2. **Module-exists check.** From this skill's directory, run
+2. **Module-exists check.** Tell the user "Checking your instance
+   for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `apm` ("Application Portfolio Management") already exists, and
    ranks other modules by key-entity overlap. Exact hit or strong
