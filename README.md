@@ -10,10 +10,10 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working Application Portfolio Management module, modeled with you before anything is
-created: Enterprise Application, Technology Platform, Application Interface, Business Capability Map, Technology Fit Assessment, Application Total Cost of Ownership, Application Value Score. Names and states are refined
-against your instance, and if a module like this already exists, your
-agent extends it instead of rebuilding.
+A working Application Portfolio Management module with these entities:
+Enterprise Application, Technology Platform, Application Interface, Business Capability Map, Technology Fit Assessment, Application Total Cost of Ownership, Application Value Score. Where implementations diverge, your agent
+asks you to decide; if a module like this already exists, it extends it
+instead of rebuilding.
 
 ## Install
 
@@ -47,9 +47,9 @@ Build my Application Portfolio Management (APM) module with Semantius,
 tracking AI agents and copilots as portfolio items with owners and costs.
 ```
 
-Your agent checks what already exists on your Semantius instance,
-proposes the model in short form for your challenge, then builds the
-approved model. You need a Semantius instance — the free tier is
+Your agent checks what already exists on your Semantius instance, asks
+the decisions where implementations diverge, shows the entity list, then
+builds it. You need a Semantius instance — the free tier is
 enough to start.
 
 ## License
