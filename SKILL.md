@@ -34,6 +34,11 @@ Ownership, Application Value Score.
 1. **Install check.** use-semantius skill, Semantius CLI and Bun
    present? If not, stop and give the install instruction
    (`npx -y skills add semantius/semantius-cli`, CLI per skill docs).
+   Also check provenance: skills-lock.json (project root or global)
+   should list both use-semantius and this playbook
+   (`apm-playbook`). Installed by hand instead of via
+   `npx skills add` means updates go unnoticed — warn and give the
+   command (`npx skills add semantius/apm-playbook`), do not stop.
 2. **Module-exists check.** From this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `apm` ("Application Portfolio Management") already exists, and
