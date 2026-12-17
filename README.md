@@ -23,14 +23,9 @@ always-on agent (like Meta Muse or Grok Bot), or to one of the
 (like Claude Code):
 
 ```
-Install the playbook skill with: npx skills add semantius/apm-playbook
+Install the playbook skill from github.com/semantius/apm-playbook
 ```
 
-Or install it yourself with the skills CLI:
-
-```
-npx skills add semantius/apm-playbook
-```
 
 ## Then instruct your agent
 
