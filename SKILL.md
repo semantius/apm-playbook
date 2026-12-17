@@ -22,9 +22,9 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > worth, and decide what to keep, fix, or retire. Build my Application
 > Portfolio Management (APM) module with Semantius."
 
-Entity hints — proposals, not schema. Names, states and
-cardinalities are refined with the user and deduplicated against your
-instance; expect them to differ:
+Records — the module's entity list and the scope when every
+recommended answer is taken, adjusted only by naming rules and by
+deduplication against your instance:
 Enterprise Application, Technology Platform, Application Interface, Business
 Capability Map, Technology Fit Assessment, Application Total Cost of
 Ownership, Application Value Score.
@@ -60,11 +60,10 @@ skills updated and counted. Tell the user this list up front.
    overlap: extend/refine that module — never rebuild. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
-3. **Short-form challenge.** Entities, relationships, states,
-   cardinalities, roles/visibility, awkward cases — presented for the
-   user's challenge before anything is created. Domain modeling is
-   generated here, from the prompt and hints above; nothing is frozen.
-4. **Build** the approved model per use-semantius, as module
+3. **Decisions.** The records above decide the scope; fields,
+   lifecycle states, who takes each step, lists and the instance
+   comparison are left to use-semantius.
+4. **Build** per use-semantius, as module
    "Application Portfolio Management" with slug `apm` — exactly
    that name and slug, so the next run's check finds it. Verify:
    module verification ends "Nothing created or changed".
