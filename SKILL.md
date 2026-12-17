@@ -22,7 +22,7 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > worth, and decide what to keep, fix, or retire. Build my Application
 > Portfolio Management (APM) module with Semantius."
 
-Entity hints from the catalog — proposals, not schema. Names, states and
+Entity hints — proposals, not schema. Names, states and
 cardinalities are refined with the user and deduplicated against your
 instance; expect them to differ:
 Enterprise Application, Technology Platform, Application Interface, Business
