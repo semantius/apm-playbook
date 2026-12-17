@@ -37,8 +37,8 @@ Ownership, Application Value Score.
    uses the latest versions), then verifies install provenance,
    Semantius CLI and Bun. Follow its verdicts: "stop" = give the
    install instruction and stop; "warn" = proceed, but tell the
-   user the command. If it reports either skill changed, re-read
-   both skills before continuing. CLI currency per use-semantius
+   user the command. Re-read both skills after running it, since
+   the update may have changed either. CLI currency per use-semantius
    docs; outdated means warn, never stop; no network, skip
    silently.
 2. **Module-exists check.** From this skill's directory, run
