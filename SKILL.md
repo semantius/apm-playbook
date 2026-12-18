@@ -97,17 +97,28 @@ skills updated and counted. Tell the user this list up front.
    wait for the answer before the next. Never present all
    decisions at once and never ask for reply codes like 1a 2b;
    each question carries its own context, because facts shown
-   earlier are lost by the time the question is read. The list:
+   earlier are lost by the time the question is read. The
+   decisions are the scope: after them, no second scope
+   question, in particular no all-entities versus
+   core-entities split; that re-decides what the answers
+   already decided. The list:
    1. Data layer modeled, or interfaces only?
+      Facts: Data Object is first-class in all five: Information Object,
+         Data Object, Data Entity, Business Object, Business Data.
       a. Data layer modeled (recommended) → Data Object stays in the entity
          list; interfaces link the data objects they exchange
       b. Interfaces only → removes Data Object; exchanged data is described
          in fields on Application Interface
    2. Vendor as its own entity, or a name on the application?
+      Facts: Provider or Vendor is an entity in SAP LeanIX, Ardoq and
+         Bizzdesign Alfabet; ServiceNow keeps vendor on cost lines.
       a. Vendor entity (recommended) → Vendor stays in the entity list
       b. Name only → removes Vendor; vendor name fields on Application and
          Technology Component
    3. Yearly cost and budget records, or cost fields only?
+      Facts: Cost records by year and type in ServiceNow, Alfabet and Hopex;
+         cost fields with computed total in LeanIX and Ardoq. The total
+         is computed everywhere.
       a. Cost fields only (recommended, unless the prompt asks for license
          and subscription costs or budget planning) → no entity added;
          licensing, maintenance and support cost fields on Application,
@@ -115,11 +126,16 @@ skills updated and counted. Tell the user this list up front.
       b. Cost records → adds Application Cost, one row per application,
          year and cost type, with budget and actual amounts
    4. Contracts and licenses tracked, or not?
+      Facts: Contract is an entity in LeanIX and Alfabet, an add-on in
+         Ardoq, absent from ServiceNow APM and not established in Hopex.
       a. Not tracked (recommended, unless the prompt asks for license and
          subscription costs) → no entity added
       b. Tracked → adds Contract, linked to Application and Vendor, with
          renewal dates and license counts
    5. Assessment history kept, or current scores only?
+      Facts: ServiceNow stores assessment scores; LeanIX and Ardoq feed
+         surveys into fields; no vendor keeps a dated assessment history
+         as core.
       a. Current scores only (recommended) → no entity added; fit and
          criticality fields on Application hold the latest assessment
       b. History kept → adds Application Assessment, one row per assessment
@@ -127,11 +143,16 @@ skills updated and counted. Tell the user this list up front.
          values
    6. Keep, fix or retire plan only, or track the projects that carry it
       out?
+      Facts: Initiative or Demand exists in all five, but as strategy and
+         project records beside the portfolio, not inside it.
       a. Plan only (recommended) → no entity added; planned keep, fix or
          retire decision, target date and reasoning fields on Application
       b. Track the projects → adds Initiative, linked to the applications
          it changes, with owner, dates and expected savings
    7. AI agents and copilots in the portfolio, or not?
+      Facts: No vendor has a standalone AI Agent portfolio entity: subtype
+         of Application in LeanIX, classification in Ardoq, AI Use Case
+         classes in Bizzdesign, outside APM in ServiceNow.
       a. Not tracked (recommended, unless the prompt asks for AI agents) →
          no entity added, no AI fields
       b. As applications → no entity added; Application gains a type
