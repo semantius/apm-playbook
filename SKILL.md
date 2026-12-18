@@ -4,9 +4,8 @@ description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build a free APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
-  Enterprise Application, Technology Platform, Application Interface, Business
-  Capability Map, Technology Fit Assessment, Application Total Cost of
-  Ownership, Application Value Score.
+  Application, Business Capability, Technology Component, Application
+  Interface, Data Object, Vendor.
 dependencies:
   - use-semantius
 ---
@@ -25,9 +24,24 @@ module-exists check below. If it exists, extend it; if not, build it new:
 Entities: the module's entity list and the scope when every
 recommended answer is taken, adjusted only by naming rules and by
 deduplication against your instance:
-Enterprise Application, Technology Platform, Application Interface, Business
-Capability Map, Technology Fit Assessment, Application Total Cost of
-Ownership, Application Value Score.
+Application, Business Capability, Technology Component, Application
+Interface, Data Object, Vendor.
+
+Similar products: ServiceNow Enterprise Architecture, SAP LeanIX, Ardoq, Bizzdesign Alfabet, Bizzdesign Hopex.
+
+Notes (modeling facts the build applies):
+- A business capability map is a view over hierarchical Business Capability
+  entities, not an entity.
+- Total cost of ownership is computed from cost components, never entered as a
+  total.
+- Functional fit, technical fit and business criticality are fields on
+  Application; the TIME category (Tolerate, Invest, Migrate, Eliminate) is
+  derived from functional and technical fit.
+- Lifecycle is dated phases on Application; vendor end-of-support dates belong
+  to Technology Component, not Application.
+- SaaS is a hosting type on Application, not a separate entity.
+- An Application Interface has a provider application and consumer
+  applications.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met, and anything missing is offered together, not one
@@ -65,7 +79,59 @@ skills updated and counted. Tell the user this list up front.
    use-semantius deduplication.
 3. **Decisions.** The entities above decide the scope; fields,
    lifecycle states, who takes each step, lists and the instance
-   comparison are left to use-semantius.
+   comparison are left to use-semantius. Ask only the decisions. Do not present entities,
+   relationships, states, cardinalities or roles; use-semantius
+   shows the entity list once, before anything is created. First
+   read the initial request against the decisions below: a decision
+   the request already answers, in either direction, is taken as
+   answered and is not asked again. Then ask upfront, counting only
+   the decisions still open and naming the ones taken from the
+   request: "There are N decisions where implementations diverge.
+   Take the recommended options, or decide each yourself? We
+   recommend deciding: the tailored model fits better." If the
+   request answered all 7, ask nothing. A reply that takes the
+   recommended options, or no reply at all, applies every
+   recommended answer to the open decisions. Deciding = walk the
+   open decisions in this list:
+   1. Data layer modeled, or interfaces only?
+      a. Data layer modeled (recommended) → Data Object stays in the entity
+         list; interfaces link the data objects they exchange
+      b. Interfaces only → removes Data Object; exchanged data is described
+         in fields on Application Interface
+   2. Vendor as its own entity, or a name on the application?
+      a. Vendor entity (recommended) → Vendor stays in the entity list
+      b. Name only → removes Vendor; vendor name fields on Application and
+         Technology Component
+   3. Yearly cost and budget records, or cost fields only?
+      a. Cost fields only (recommended, unless the prompt asks for license
+         and subscription costs or budget planning) → no entity added;
+         licensing, maintenance and support cost fields on Application,
+         total computed
+      b. Cost records → adds Application Cost, one row per application,
+         year and cost type, with budget and actual amounts
+   4. Contracts and licenses tracked, or not?
+      a. Not tracked (recommended, unless the prompt asks for license and
+         subscription costs) → no entity added
+      b. Tracked → adds Contract, linked to Application and Vendor, with
+         renewal dates and license counts
+   5. Assessment history kept, or current scores only?
+      a. Current scores only (recommended) → no entity added; fit and
+         criticality fields on Application hold the latest assessment
+      b. History kept → adds Application Assessment, one row per assessment
+         with date, assessor and scores; Application fields hold the latest
+         values
+   6. Rationalization initiatives tracked, or disposition only?
+      a. Disposition only (recommended) → no entity added; planned
+         disposition, target date and reasoning fields on Application
+      b. Initiatives tracked → adds Initiative, linked to the applications
+         it changes, with owner, dates and expected savings
+   7. AI agents and copilots in the portfolio, or not?
+      a. Not tracked (recommended, unless the prompt asks for AI agents) →
+         no entity added, no AI fields
+      b. As applications → no entity added; Application gains a type
+         (including AI Agent) and AI risk and owner fields
+      c. Separate entity → adds AI Agent, linked to the applications and
+         data it uses, with owner and approval status
 4. **Build** per use-semantius, as module
    "Application Portfolio Management" with slug `apm`, exactly
    that name and slug, so the next run's check finds it. Verify:
