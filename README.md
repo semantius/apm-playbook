@@ -1,6 +1,6 @@
 # APM Playbook
 
-Free Application Portfolio Management (APM) playbook skill: give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: Enterprise Application, Technology Platform, Application Interface, Business Capability Map, and more.
+Free Application Portfolio Management (APM) playbook skill: give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: Application, Business Capability, Technology Component, Application Interface, and more.
 
 See every application you run, score what it is worth, and decide what to keep, fix, or retire. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
@@ -11,7 +11,7 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Application Portfolio Management module with these entities:
-Enterprise Application, Technology Platform, Application Interface, Business Capability Map, Technology Fit Assessment, Application Total Cost of Ownership, Application Value Score. Where implementations diverge, your agent
+Application, Business Capability, Technology Component, Application Interface, Data Object, Vendor. Where implementations diverge, your agent
 asks you to decide; if a module like this already exists, it extends it
 instead of rebuilding.
 
