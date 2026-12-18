@@ -16,20 +16,20 @@ dependencies:
 Build my Application Portfolio Management (APM) module on the
 [Semantius](https://www.semantius.com) operational data platform.
 Whether it already exists on your instance is unknown until the
-module-exists check below — if it exists, extend it; if not, build it new:
+module-exists check below. If it exists, extend it; if not, build it new:
 
 > "Help me build an app to see every application we run, score what it is
 > worth, and decide what to keep, fix, or retire. Build my Application
 > Portfolio Management (APM) module with Semantius."
 
-Entities — the module's entity list and the scope when every
+Entities: the module's entity list and the scope when every
 recommended answer is taken, adjusted only by naming rules and by
 deduplication against your instance:
 Enterprise Application, Technology Platform, Application Interface, Business
 Capability Map, Technology Fit Assessment, Application Total Cost of
 Ownership, Application Value Score.
 
-Requirements, checked first in step 1 — nothing is built before
+Requirements, checked first in step 1. Nothing is built before
 they are met, and anything missing is offered together, not one
 surprise at a time: a Semantius instance, the use-semantius skill,
 the Semantius CLI, and Bun. npx skills is optional: it keeps both
@@ -38,7 +38,7 @@ skills updated and counted. Tell the user this list up front.
 ## Procedure
 
 1. **Install check.** Tell the user the requirements above, then
-   "Checking environment and updating skills…" — can take ten
+   "Checking environment and updating skills...". This can take ten
    seconds or so. Bun runs the check script, so if Bun itself is
    missing, offer to install it first (https://bun.sh); the script
    cannot report its own missing runtime. Then, from this skill's
@@ -57,9 +57,9 @@ skills updated and counted. Tell the user this list up front.
    `bun scripts/check-module.ts`. It reports whether module
    `apm` ("Application Portfolio Management") already exists, and
    lists other modules holding these entities as overlap evidence.
-   Exact hit: extend that module — never rebuild. Overlap: judge it
+   Exact hit: extend that module, never rebuild. Overlap: judge it
    yourself; generic entities prove nothing, domain entities suggest
-   this domain under another name — extend that module instead of
+   this domain under another name: extend that module instead of
    building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
@@ -67,11 +67,11 @@ skills updated and counted. Tell the user this list up front.
    lifecycle states, who takes each step, lists and the instance
    comparison are left to use-semantius.
 4. **Build** per use-semantius, as module
-   "Application Portfolio Management" with slug `apm` — exactly
+   "Application Portfolio Management" with slug `apm`, exactly
    that name and slug, so the next run's check finds it. Verify:
    module verification ends "Nothing created or changed".
 5. **Report the counts first.** The final response opens with the
-   verification run's `first line:` unchanged — entities, fields,
+   verification run's `first line:` unchanged: entities, fields,
    rules and relationships created. These numbers are the headline
    result and must always be shown; never omit, paraphrase or
    partially restate them, and never skip the verification run that
