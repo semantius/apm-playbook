@@ -120,10 +120,11 @@ skills updated and counted. Tell the user this list up front.
       b. History kept → adds Application Assessment, one row per assessment
          with date, assessor and scores; Application fields hold the latest
          values
-   6. Rationalization initiatives tracked, or disposition only?
-      a. Disposition only (recommended) → no entity added; planned
-         disposition, target date and reasoning fields on Application
-      b. Initiatives tracked → adds Initiative, linked to the applications
+   6. Keep, fix or retire plan only, or track the projects that carry it
+      out?
+      a. Plan only (recommended) → no entity added; planned keep, fix or
+         retire decision, target date and reasoning fields on Application
+      b. Track the projects → adds Initiative, linked to the applications
          it changes, with owner, dates and expected savings
    7. AI agents and copilots in the portfolio, or not?
       a. Not tracked (recommended, unless the prompt asks for AI agents) →
