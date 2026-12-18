@@ -2,10 +2,12 @@
 name: apm-playbook
 description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
-  for requests to build a free APM, application portfolio, application
+  for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
   Application, Business Capability, Technology Component, Application
-  Interface, Data Object, Vendor.
+  Interface, Data Object, Vendor. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 dependencies:
   - use-semantius
 ---
