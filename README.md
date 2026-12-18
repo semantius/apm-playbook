@@ -44,7 +44,7 @@ license and subscription costs and budget planning per application.
 
 ```
 Build my Application Portfolio Management (APM) module with Semantius,
-tracking AI agents and copilots as portfolio items with owners and costs.
+tracking AI agents and copilots as applications, with owners and costs.
 ```
 
 Your agent checks what already exists on your Semantius instance, asks
