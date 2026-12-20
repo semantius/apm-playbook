@@ -22,11 +22,14 @@ exist, build it new. The user's request, in domain-name-only form:
 
 > "Build my Application Portfolio Management (APM) module with Semantius."
 
-Features. The core feature is always included. Common features are included
-in the common setup. Every entity, list and platform label belongs to
-exactly one feature, adjusted only by naming rules and by deduplication
-against the user's instance. A conditional entity belongs to its feature and
-is created only when the named modeling answer is chosen.
+Features. The core feature is always included. Common features
+are included in the common setup. Also available features are
+included only when the user chooses them in the questionnaire.
+Every entity, list and platform label belongs to exactly one
+feature, adjusted only by naming rules and by deduplication
+against the user's instance. A conditional entity belongs to its
+feature and is created only when the named modeling answer is
+chosen.
 
 **Core:**
 
@@ -49,6 +52,10 @@ is created only when the named modeling answer is chosen.
 - Application assessment and scoring. Entities: Application Assessment,
   Assessment Criterion. Conditional entities: Assessment Template (only when
   modeling question 1 answer b is chosen).
+
+**Also available:**
+
+- Risk and compliance. Entities: Compliance Requirement, Risk.
 
 Similar products: Ardoq, Bizzdesign Alfabet, SAP LeanIX, ServiceNow
 Application Portfolio Management, OrbusInfinity, Planview Enterprise
@@ -133,15 +140,16 @@ up front.
    mapping, Rationalization decisions and roadmap, Cost, vendor and
    contracts, Application assessment and scoring), apply any feature choices
    already named in the request, and use the default modeling answers for
-   included features.
+   included features. Also available features (Risk and compliance) are
+   included only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask one bundled optional-features
-   question listing the common features. The core feature is always
-   included. Ask which optional features to remove, and take the answer in
-   one reply. An included feature brings all its entities, lists and
-   platform labels. Its conditional entities are created only when the named
-   modeling answer is chosen. A feature that is not included brings none of
-   them.
+   question listing the common features and the also available features. The
+   core feature is always included. Ask which optional features to add or
+   remove, and take the answer in one reply. An included feature brings all
+   its entities, lists and platform labels. Its conditional entities are
+   created only when the named modeling answer is chosen. A feature that is
+   not included brings none of them.
 
    Then ask the modeling questions below one per message, in list order: the
    question, the facts behind it, and its lettered answers in the same
