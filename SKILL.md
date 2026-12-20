@@ -4,10 +4,11 @@ description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
-  Application, Business Capability, Technology Component, Application
-  Interface, Data Object, Vendor. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  Application, Application Module, Department, Technology, Technology
+  Standard, Data Object, Interface, Business Capability, Business Process,
+  Initiative, Objective, Roadmap Milestone, Application Cost, Contract,
+  Vendor. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 dependencies:
   - use-semantius
 ---
@@ -19,31 +20,38 @@ Build my Application Portfolio Management (APM) module on the
 Whether it already exists on your instance is unknown until the
 module-exists check below. If it exists, extend it; if not, build it new:
 
-> "Help me build an app to see every application we run, score what it is
-> worth, and decide what to keep, fix, or retire. Build my Application
-> Portfolio Management (APM) module with Semantius."
+> "Build my Application Portfolio Management (APM) module with Semantius."
 
-Entities: the module's entity list and the scope when every
-recommended answer is taken, adjusted only by naming rules and by
-deduplication against your instance:
-Application, Business Capability, Technology Component, Application
-Interface, Data Object, Vendor.
+Features. The core feature is always included. Common features
+are included in the common setup. Also available features are
+included only when the user chooses them in the questionnaire.
+Every entity, list and platform label belongs to exactly one
+feature, adjusted only by naming rules and by deduplication
+against your instance:
+Core:
+- Application inventory. Entities: Application, Application Module,
+  Department. Lists: Application Category, Business Criticality, Hosting Type,
+  Lifecycle Stage.
+Common:
+- Technology portfolio and lifecycle. Entities: Technology, Technology
+  Standard. Lists: Technology Category.
+- Interfaces, data and dependencies. Entities: Data Object, Interface.
+  Lists: Data Classification.
+- Business capability mapping. Entities: Business Capability, Business
+  Process.
+- Rationalization decisions and roadmap. Entities: Initiative, Objective,
+  Roadmap Milestone.
+- Cost, vendor and contracts. Entities: Application Cost, Contract, Vendor.
+  Lists: Cost Type.
+Also available:
+- Application assessment and scoring. Entities: Application Assessment,
+  Assessment Criterion, Rationalization Decision. Lists: Rationalization
+  Outcome.
+- Risk and compliance. Entities: Compliance Requirement, Risk.
 
-Similar products: ServiceNow Enterprise Architecture, SAP LeanIX, Ardoq, Bizzdesign Alfabet, Bizzdesign Hopex.
-
-Notes (modeling facts the build applies):
-- A business capability map is a view over hierarchical Business Capability
-  entities, not an entity.
-- Total cost of ownership is computed from cost components, never entered as a
-  total.
-- Functional fit, technical fit and business criticality are fields on
-  Application; the TIME category (Tolerate, Invest, Migrate, Eliminate) is
-  derived from functional and technical fit.
-- Lifecycle is dated phases on Application; vendor end-of-support dates belong
-  to Technology Component, not Application.
-- SaaS is a hosting type on Application, not a separate entity.
-- An Application Interface has a provider application and consumer
-  applications.
+Similar products: Ardoq, Bizzdesign Alfabet, SAP LeanIX, ServiceNow
+Application Portfolio Management, OrbusInfinity, Planview Enterprise
+Architecture, ServiceNow Enterprise Architecture.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met, and anything missing is offered together, not one
@@ -79,94 +87,60 @@ skills updated and counted. Tell the user this list up front.
    building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
-3. **Decisions.** The entities above decide the scope; fields,
-   lifecycle states, who takes each step, lists and the instance
-   comparison are left to use-semantius. Ask only the decisions. Do not present entities,
-   relationships, states, cardinalities or roles; use-semantius
-   shows the entity list once, before anything is created. First
-   read the initial request against the decisions below: a decision
-   the request already answers, in either direction, is taken as
-   answered and is not asked again. Then ask upfront, counting only
-   the decisions still open and naming the ones taken from the
-   request: "There are N decisions where implementations diverge.
-   Take the recommended options, or decide each yourself? We
-   recommend deciding: the tailored model fits better." If the
-   request answered all 7, ask nothing. A reply that takes the
-   recommended options, or no reply at all, applies every
-   recommended answer to the open decisions. Deciding = one
-   decision per message, in list order: the question, the facts
-   behind it, and its lettered options in the same message, then
-   wait for the answer before the next. Never present all
-   decisions at once and never ask for reply codes like 1a 2b;
-   each question carries its own context, because facts shown
-   earlier are lost by the time the question is read. The
-   decisions are the scope: after them, no second scope
-   question, in particular no all-entities versus
-   core-entities split; that re-decides what the answers
-   already decided. The list:
-   1. Data layer modeled, or interfaces only?
-      Facts: Data Object is first-class in all five: Information Object,
-         Data Object, Data Entity, Business Object, Business Data.
-      a. Data layer modeled (recommended) → Data Object stays in the entity
-         list; interfaces link the data objects they exchange
-      b. Interfaces only → removes Data Object; exchanged data is described
-         in fields on Application Interface
-   2. Vendor as its own entity, or a name on the application?
-      Facts: Provider or Vendor is an entity in SAP LeanIX, Ardoq and
-         Bizzdesign Alfabet; ServiceNow keeps vendor on cost lines.
-      a. Vendor entity (recommended) → Vendor stays in the entity list
-      b. Name only → removes Vendor; vendor name fields on Application and
-         Technology Component
-   3. Yearly cost and budget records, or cost fields only?
-      Facts: Cost records by year and type in ServiceNow, Alfabet and Hopex;
-         cost fields with computed total in LeanIX and Ardoq. The total
-         is computed everywhere.
-      a. Cost fields only (recommended, unless the prompt asks for license
-         and subscription costs or budget planning) → no entity added;
-         licensing, maintenance and support cost fields on Application,
-         total computed
-      b. Cost records → adds Application Cost, one row per application,
-         year and cost type, with budget and actual amounts
-   4. Contracts and licenses tracked, or not?
-      Facts: Contract is an entity in LeanIX and Alfabet, an add-on in
-         Ardoq, absent from ServiceNow APM and not established in Hopex.
-      a. Not tracked (recommended, unless the prompt asks for license and
-         subscription costs) → no entity added
-      b. Tracked → adds Contract, linked to Application and Vendor, with
-         renewal dates and license counts
-   5. Assessment history kept, or current scores only?
-      Facts: ServiceNow stores assessment scores; LeanIX and Ardoq feed
-         surveys into fields; no vendor keeps a dated assessment history
-         as core.
-      a. Current scores only (recommended) → no entity added; fit and
-         criticality fields on Application hold the latest assessment
-      b. History kept → adds Application Assessment, one row per assessment
-         with date, assessor and scores; Application fields hold the latest
-         values
-   6. Keep, fix or retire plan only, or track the projects that carry it
-      out?
-      Facts: Initiative or Demand exists in all five, but as strategy and
-         project records beside the portfolio, not inside it.
-      a. Plan only (recommended) → no entity added; planned keep, fix or
-         retire decision, target date and reasoning fields on Application
-      b. Track the projects → adds Initiative, linked to the applications
-         it changes, with owner, dates and expected savings
-   7. AI agents and copilots in the portfolio, or not?
-      Facts: No vendor has a standalone AI Agent portfolio entity: subtype
-         of Application in LeanIX, classification in Ardoq, AI Use Case
-         classes in Bizzdesign, outside APM in ServiceNow.
-      a. Not tracked (recommended, unless the prompt asks for AI agents) →
-         no entity added, no AI fields
-      b. As applications → no entity added; Application gains a type
-         (including AI Agent) and AI risk and owner fields
-      c. Separate entity → adds AI Agent, linked to the applications and
-         data it uses, with owner and approval status
+3. **Questionnaire or common answers.** The features and modeling
+   questions above decide the scope; fields, lifecycle states, who
+   takes each step and the instance comparison are left to
+   use-semantius. Do not present entities, relationships, states,
+   cardinalities or roles before this step; use-semantius shows the
+   decided entity list once, before anything is created.
+   First read the initial request against the features and modeling
+   questions below. A feature or modeling choice the request already
+   answers, in either direction, is taken as answered and is not asked
+   again. Then ask upfront: "We recommend a short questionnaire first, so
+   the setup fits your company. Or we can implement the common answers now."
+   If the user chooses the common answers, or does not reply, include the
+   core feature and the common features (Technology portfolio and lifecycle,
+   Interfaces, data and dependencies, Business capability mapping,
+   Rationalization decisions and roadmap, Cost, vendor and contracts), apply
+   any feature choices already named in the request, and use the default
+   modeling answers for included features. Also available features
+   (Application assessment and scoring, Risk and compliance) are included
+   only when the request or questionnaire chooses them. If the user chooses
+   the questionnaire, ask one bundled optional-features question listing the
+   common features and the also available features. The core feature is
+   always included. Ask which optional features to add or remove, and take
+   the answer in one reply. An included feature brings all its entities,
+   lists and platform labels. A feature that is not included brings none of
+   them.
+   Then ask the modeling questions below one per message, in
+   list order: the question, the facts behind it, and its
+   lettered answers in the same message, then wait for the
+   answer before the next. Skip a modeling question when its
+   feature was not included. Never ask for reply codes.
+   The modeling questions:
+   1. Where are assessment criteria defined?
+      Feature: Application assessment and scoring. Ask only if this feature is included.
+      Facts: This question appeared in 5 of 5 research runs. The common
+         answer was once for all applications in 4 of 5 runs. Across
+         checked product pages, once appeared 9 times, template 4 times,
+         and separately for each assessment 2 times. Ask only if
+         Application assessment and scoring is included.
+      a. Once for all applications (common answer, default) -> one
+         Assessment Criterion set is shared by every application assessment
+      b. In a template, picked or copied for an assessment -> Assessment
+         Criterion belongs to an assessment template; an assessment picks
+         or copies the criteria
+      c. Separately for each assessment -> Assessment Criterion belongs
+         directly to each Application Assessment
+   After the questionnaire or common answers, do not ask a
+   second scope question.
 4. **Build** per use-semantius, as module
    "Application Portfolio Management" with slug `apm`, exactly
    that name and slug, so the next run's check finds it. The
-   entity list above, adjusted by the decision answers, is the
-   decided scope: hand it over as decided, and confirm it with
-   the user as yes, or add, drop or rename. Never ask
+   entity list from the included features, adjusted by the
+   modeling answers, is the decided scope: hand it over as
+   decided, and confirm it with the user as yes, or add, drop
+   or rename. Never ask
    all-entities versus core-entities; that re-decides scope the
    user already settled. Verify: module verification ends
    "Nothing created or changed".
