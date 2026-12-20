@@ -4,12 +4,12 @@ description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
-  Application, Application Module, Department, Technology, Technology
-  Standard, Data Object, Interface, Business Capability, Business Process,
-  Initiative, Objective, Roadmap Milestone, Rationalization Decision,
-  Application Cost, Contract, Vendor, Application Assessment, Assessment
-  Criterion. Agent-first system of record: entities, relationships, roles,
-  permissions, rules and business logic, from a data model driven by metadata.
+  Application, Department, Business Capability, Technology, Technology
+  Standard, Data Object, Interface, Roadmap Initiative, Roadmap Milestone,
+  Rationalization Decision, Application Cost, Contract, Vendor, Application
+  Assessment, Assessment Criterion, Assessment Score, Assessment Template.
+  Agent-first system of record: entities, relationships, roles, permissions,
+  rules and business logic, from a data model driven by metadata.
 ---
 
 # APM Playbook
@@ -33,25 +33,26 @@ chosen.
 
 **Core:**
 
-- Application inventory. Entities: Application, Application Module,
-  Department. Lists: Application Category, Business Criticality, Hosting Type,
-  Lifecycle Stage.
+- Application inventory. Entities: Application, Department. Conditional
+  entities: Lifecycle Template (only when modeling question 3 answer b is
+  chosen). Lists: Application Category, Business Criticality, Lifecycle Stage.
 
 **Common:**
 
+- Business capability mapping. Entities: Business Capability. Conditional
+  entities: Application Capability Support (only when modeling question 1
+  answer b is chosen).
 - Technology portfolio and lifecycle. Entities: Technology, Technology
   Standard. Lists: Technology Category.
 - Interfaces, data and dependencies. Entities: Data Object, Interface.
-  Lists: Data Classification.
-- Business capability mapping. Entities: Business Capability, Business
-  Process.
-- Rationalization decisions and roadmap. Entities: Initiative, Objective,
+  Lists: Integration Type.
+- Rationalization decisions and roadmap. Entities: Roadmap Initiative,
   Roadmap Milestone, Rationalization Decision. Lists: Rationalization Outcome.
 - Cost, vendor and contracts. Entities: Application Cost, Contract, Vendor.
-  Lists: Cost Type.
+  Lists: Cost Category.
 - Application assessment and scoring. Entities: Application Assessment,
-  Assessment Criterion. Conditional entities: Assessment Template (only when
-  modeling question 1 answer b is chosen).
+  Assessment Criterion, Assessment Score. Conditional entities: Assessment
+  Template (only when modeling question 2 answer a is chosen).
 
 **Also available:**
 
@@ -60,6 +61,10 @@ chosen.
 Similar products: Ardoq, Bizzdesign Alfabet, SAP LeanIX, ServiceNow
 Application Portfolio Management, OrbusInfinity, Planview Enterprise
 Architecture.
+
+**Notes (modeling facts the build applies):**
+
+- Rationalization decision types are defined once for the whole portfolio.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -135,13 +140,13 @@ up front.
    fits your company. Or we can implement the common answers now."
 
    If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Technology portfolio and
-   lifecycle, Interfaces, data and dependencies, Business capability
-   mapping, Rationalization decisions and roadmap, Cost, vendor and
-   contracts, Application assessment and scoring), apply any feature choices
-   already named in the request, and use the default modeling answers for
-   included features. Also available features (Risk and compliance) are
-   included only when the request or questionnaire chooses them.
+   the core feature and the common features (Business capability mapping,
+   Technology portfolio and lifecycle, Interfaces, data and dependencies,
+   Rationalization decisions and roadmap, Cost, vendor and contracts,
+   Application assessment and scoring), apply any feature choices already
+   named in the request, and use the default modeling answers for included
+   features. Also available features (Risk and compliance) are included only
+   when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask one bundled optional-features
    question listing the common features and the also available features. The
@@ -156,19 +161,43 @@ up front.
    message, then wait for the answer before the next. Skip a modeling
    question when its feature was not included. Never ask for reply codes.
 
-   **Modeling question 1: Where are assessment criteria defined?**
+   **Modeling question 1: Does Application link directly to Business
+   Capability, or through a mapping entity?**
 
-   Facts: The similar products listed above most often define assessment
-   criteria once and reuse them across assessments. Templates and separately
-   defined criteria also appear.
+   Facts: The common answer in all five was a direct link. Two of five
+   settled it with three vendors agreeing on direct. A mapping entity is the
+   alternative when support level and fit must be kept per link.
 
-   - **a.** Once for all applications (common answer, default) → one
-     Assessment Criterion set is shared by every application assessment
-   - **b.** In a template, picked or copied for an assessment → adds
-     Assessment Template. Assessment Criterion belongs to an Assessment
-     Template, and an assessment picks or copies the criteria
+   - **a.** Directly (common answer, default) → Application links directly
+     to Business Capability, with no mapping entity
+   - **b.** Through a mapping entity → adds Application Capability Support,
+     carrying support level, fit and primary or secondary role per link
+
+   **Modeling question 2: Where are assessment criteria defined?**
+
+   Facts: Three of five define criteria in a template and two define them
+   once for all assessments. Two settled the question and they settled on
+   different answers, so it stays a question.
+
+   - **a.** In a template, picked or copied for an assessment (common
+     answer, default) → adds Assessment Template. Assessment Criterion belongs
+     to an Assessment Template, and an assessment picks or copies the criteria
+   - **b.** Once for all applications → one Assessment Criterion set is
+     shared by every application assessment
    - **c.** Separately for each assessment → Assessment Criterion belongs
      directly to each Application Assessment
+
+   **Modeling question 3: Where are lifecycle stages defined?**
+
+   Facts: All five define lifecycle stages once for all applications. One
+   settled it with three vendors agreeing on once.
+
+   - **a.** Once for all applications (common answer, default) → one
+     Lifecycle Stage list governs every Application
+   - **b.** In a template → adds Lifecycle Template, and an application
+     picks a lifecycle template
+   - **c.** Separately for each application → lifecycle stages are set per
+     Application
 
    After the questionnaire or common answers, do not ask a second scope
    question.
