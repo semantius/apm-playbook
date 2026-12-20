@@ -27,12 +27,16 @@ are included in the common setup. Also available features are
 included only when the user chooses them in the questionnaire.
 Every entity, list and platform label belongs to exactly one
 feature, adjusted only by naming rules and by deduplication
-against your instance:
-Core:
+against your instance.
+
+**Core:**
+
 - Application inventory. Entities: Application, Application Module,
   Department. Lists: Application Category, Business Criticality, Hosting Type,
   Lifecycle Stage.
-Common:
+
+**Common:**
+
 - Technology portfolio and lifecycle. Entities: Technology, Technology
   Standard. Lists: Technology Category.
 - Interfaces, data and dependencies. Entities: Data Object, Interface.
@@ -43,7 +47,9 @@ Common:
   Roadmap Milestone.
 - Cost, vendor and contracts. Entities: Application Cost, Contract, Vendor.
   Lists: Cost Type.
-Also available:
+
+**Also available:**
+
 - Application assessment and scoring. Entities: Application Assessment,
   Assessment Criterion, Rationalization Decision. Lists: Rationalization
   Outcome.
@@ -76,6 +82,7 @@ skills updated and counted. Tell the user this list up front.
    command. Re-read both skills after running it, since the update
    may have changed either. CLI currency per use-semantius docs;
    outdated means warn, never stop; no network, skip silently.
+
 2. **Module-exists check.** Tell the user "Checking your instance
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
@@ -87,17 +94,22 @@ skills updated and counted. Tell the user this list up front.
    building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
+
 3. **Questionnaire or common answers.** The features and modeling
    questions above decide the scope; fields, lifecycle states, who
    takes each step and the instance comparison are left to
    use-semantius. Do not present entities, relationships, states,
    cardinalities or roles before this step; use-semantius shows the
    decided entity list once, before anything is created.
+
    First read the initial request against the features and modeling
    questions below. A feature or modeling choice the request already
    answers, in either direction, is taken as answered and is not asked
-   again. Then ask upfront: "We recommend a short questionnaire first, so
-   the setup fits your company. Or we can implement the common answers now."
+   again.
+
+   Then ask upfront: "We recommend a short questionnaire first, so the setup
+   fits your company. Or we can implement the common answers now."
+
    If the user chooses the common answers, or does not reply, include the
    core feature and the common features (Technology portfolio and lifecycle,
    Interfaces, data and dependencies, Business capability mapping,
@@ -105,45 +117,50 @@ skills updated and counted. Tell the user this list up front.
    any feature choices already named in the request, and use the default
    modeling answers for included features. Also available features
    (Application assessment and scoring, Risk and compliance) are included
-   only when the request or questionnaire chooses them. If the user chooses
-   the questionnaire, ask one bundled optional-features question listing the
-   common features and the also available features. The core feature is
-   always included. Ask which optional features to add or remove, and take
-   the answer in one reply. An included feature brings all its entities,
-   lists and platform labels. A feature that is not included brings none of
-   them.
-   Then ask the modeling questions below one per message, in
-   list order: the question, the facts behind it, and its
-   lettered answers in the same message, then wait for the
-   answer before the next. Skip a modeling question when its
-   feature was not included. Never ask for reply codes.
-   The modeling questions:
-   1. Where are assessment criteria defined?
-      Feature: Application assessment and scoring. Ask only if this feature is included.
-      Facts: This question appeared in 5 of 5 research runs. The common
-         answer was once for all applications in 4 of 5 runs. Across
-         checked product pages, once appeared 9 times, template 4 times,
-         and separately for each assessment 2 times. Ask only if
-         Application assessment and scoring is included.
-      a. Once for all applications (common answer, default) -> one
-         Assessment Criterion set is shared by every application assessment
-      b. In a template, picked or copied for an assessment -> Assessment
-         Criterion belongs to an assessment template; an assessment picks
-         or copies the criteria
-      c. Separately for each assessment -> Assessment Criterion belongs
-         directly to each Application Assessment
-   After the questionnaire or common answers, do not ask a
-   second scope question.
+   only when the request or questionnaire chooses them.
+
+   If the user chooses the questionnaire, ask one bundled optional-features
+   question listing the common features and the also available features. The
+   core feature is always included. Ask which optional features to add or
+   remove, and take the answer in one reply. An included feature brings all
+   its entities, lists and platform labels. A feature that is not included
+   brings none of them.
+
+   Then ask the modeling questions below one per message, in list order: the
+   question, the facts behind it, and its lettered answers in the same
+   message, then wait for the answer before the next. Skip a modeling
+   question when its feature was not included. Never ask for reply codes.
+
+   **Modeling question 1: Where are assessment criteria defined?**
+
+   Ask only if Application assessment and scoring is included.
+
+   Facts: Checked products most often define assessment criteria once and
+   reuse them across assessments. Templates and separately defined criteria
+   also appear.
+
+   - **a.** Once for all applications (common answer, default) → one
+     Assessment Criterion set is shared by every application assessment
+   - **b.** In a template, picked or copied for an assessment → Assessment
+     Criterion belongs to an assessment template; an assessment picks or
+     copies the criteria
+   - **c.** Separately for each assessment → Assessment Criterion belongs
+     directly to each Application Assessment
+
+   After the questionnaire or common answers, do not ask a second scope
+   question.
+
 4. **Build** per use-semantius, as module
    "Application Portfolio Management" with slug `apm`, exactly
    that name and slug, so the next run's check finds it. The
-   entity list from the included features, adjusted by the
-   modeling answers, is the decided scope: hand it over as
+   decided entity list, adjusted by the modeling answers, is
+   the decided scope: hand it over as
    decided, and confirm it with the user as yes, or add, drop
    or rename. Never ask
    all-entities versus core-entities; that re-decides scope the
    user already settled. Verify: module verification ends
    "Nothing created or changed".
+
 5. **Report the counts first.** The final response opens with the
    verification run's `first line:` unchanged: entities, fields,
    rules and relationships created. These numbers are the headline
