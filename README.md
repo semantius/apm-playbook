@@ -24,6 +24,8 @@ Capability, Business Process, Initiative, Objective, Roadmap Milestone,
 Rationalization Decision, Application Cost, Contract, Vendor, Application
 Assessment, Assessment Criterion.
 
+Also available in the questionnaire: Risk and compliance.
+
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common answers. If a module
 like this already exists, it extends it instead of rebuilding.
