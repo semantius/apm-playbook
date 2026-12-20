@@ -16,15 +16,13 @@ records, rules and permissions are yours.
 A working Application Portfolio Management module. The common setup includes
 Application inventory, Technology portfolio and lifecycle, Interfaces, data
 and dependencies, Business capability mapping, Rationalization decisions and
-roadmap, Cost, vendor and contracts.
+roadmap, Cost, vendor and contracts, Application assessment and scoring.
 
 Common setup entities: Application, Application Module, Department,
 Technology, Technology Standard, Data Object, Interface, Business
 Capability, Business Process, Initiative, Objective, Roadmap Milestone,
-Application Cost, Contract, Vendor.
-
-Also available in the questionnaire: Application assessment and scoring,
-Risk and compliance.
+Rationalization Decision, Application Cost, Contract, Vendor, Application
+Assessment, Assessment Criterion.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common answers. If a module
