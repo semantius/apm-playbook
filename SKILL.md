@@ -6,8 +6,9 @@ description: >-
   rationalization or app portfolio system, in any wording. Typical entities:
   Application, Application Module, Department, Technology, Technology
   Standard, Data Object, Interface, Business Capability, Business Process,
-  Initiative, Objective, Roadmap Milestone, Application Cost, Contract,
-  Vendor. Agent-first system of record: entities, relationships, roles,
+  Initiative, Objective, Roadmap Milestone, Rationalization Decision,
+  Application Cost, Contract, Vendor, Application Assessment, Assessment
+  Criterion. Agent-first system of record: entities, relationships, roles,
   permissions, rules and business logic, from a data model driven by metadata.
 ---
 
@@ -21,14 +22,11 @@ exist, build it new. The user's request, in domain-name-only form:
 
 > "Build my Application Portfolio Management (APM) module with Semantius."
 
-Features. The core feature is always included. Common features
-are included in the common setup. Also available features are
-included only when the user chooses them in the questionnaire.
-Every entity, list and platform label belongs to exactly one
-feature, adjusted only by naming rules and by deduplication
-against the user's instance. A conditional entity belongs to its
-feature and is created only when the named modeling answer is
-chosen.
+Features. The core feature is always included. Common features are included
+in the common setup. Every entity, list and platform label belongs to
+exactly one feature, adjusted only by naming rules and by deduplication
+against the user's instance. A conditional entity belongs to its feature and
+is created only when the named modeling answer is chosen.
 
 **Core:**
 
@@ -45,21 +43,16 @@ chosen.
 - Business capability mapping. Entities: Business Capability, Business
   Process.
 - Rationalization decisions and roadmap. Entities: Initiative, Objective,
-  Roadmap Milestone.
+  Roadmap Milestone, Rationalization Decision. Lists: Rationalization Outcome.
 - Cost, vendor and contracts. Entities: Application Cost, Contract, Vendor.
   Lists: Cost Type.
-
-**Also available:**
-
 - Application assessment and scoring. Entities: Application Assessment,
-  Assessment Criterion, Rationalization Decision. Conditional entities:
-  Assessment Template (only when modeling question 1 answer b is chosen).
-  Lists: Rationalization Outcome.
-- Risk and compliance. Entities: Compliance Requirement, Risk.
+  Assessment Criterion. Conditional entities: Assessment Template (only when
+  modeling question 1 answer b is chosen).
 
 Similar products: Ardoq, Bizzdesign Alfabet, SAP LeanIX, ServiceNow
 Application Portfolio Management, OrbusInfinity, Planview Enterprise
-Architecture, ServiceNow Enterprise Architecture.
+Architecture.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -138,18 +131,17 @@ up front.
    the core feature and the common features (Technology portfolio and
    lifecycle, Interfaces, data and dependencies, Business capability
    mapping, Rationalization decisions and roadmap, Cost, vendor and
-   contracts), apply any feature choices already named in the request, and
-   use the default modeling answers for included features. Also available
-   features (Application assessment and scoring, Risk and compliance) are
-   included only when the request or questionnaire chooses them.
+   contracts, Application assessment and scoring), apply any feature choices
+   already named in the request, and use the default modeling answers for
+   included features.
 
    If the user chooses the questionnaire, ask one bundled optional-features
-   question listing the common features and the also available features. The
-   core feature is always included. Ask which optional features to add or
-   remove, and take the answer in one reply. An included feature brings all
-   its entities, lists and platform labels. Its conditional entities are
-   created only when the named modeling answer is chosen. A feature that is
-   not included brings none of them.
+   question listing the common features. The core feature is always
+   included. Ask which optional features to remove, and take the answer in
+   one reply. An included feature brings all its entities, lists and
+   platform labels. Its conditional entities are created only when the named
+   modeling answer is chosen. A feature that is not included brings none of
+   them.
 
    Then ask the modeling questions below one per message, in list order: the
    question, the facts behind it, and its lettered answers in the same
@@ -157,8 +149,6 @@ up front.
    question when its feature was not included. Never ask for reply codes.
 
    **Modeling question 1: Where are assessment criteria defined?**
-
-   Ask only if Application assessment and scoring is included.
 
    Facts: The similar products listed above most often define assessment
    criteria once and reuse them across assessments. Templates and separately
