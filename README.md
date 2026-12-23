@@ -2,7 +2,7 @@
 
 Free Application Portfolio Management (APM) playbook skill: give it to Meta
 Muse, Grok Bot or Claude Code and your agent builds it for you: Application,
-Department, Business Capability, Technology, and more.
+Department, Vendor, Application Cost, and more.
 
 See every application you run, score what it is worth, and decide what to
 keep, fix, or retire. Your agent builds it as a module on
@@ -14,17 +14,15 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Application Portfolio Management module. The common setup includes
-Application inventory, Business capability mapping, Technology portfolio and
-lifecycle, Interfaces, data and dependencies, Rationalization decisions and
-roadmap, Cost, vendor and contracts, Application assessment and scoring.
+Application Inventory, Application Costs, Application Assessments,
+Rationalization Planning, Contracts and Renewals.
 
-Common setup entities: Application, Department, Business Capability,
-Technology, Technology Standard, Data Object, Interface, Roadmap Initiative,
-Roadmap Milestone, Rationalization Decision, Application Cost, Contract,
-Vendor, Application Assessment, Assessment Criterion, Assessment Score,
-Assessment Template.
+Common setup entities: Application, Department, Vendor, Application Cost,
+Application Assessment, Assessment Criterion, Assessment Score, Initiative,
+Rationalization Decision, Contract.
 
-Also available in the questionnaire: Risk and compliance.
+Also available in the questionnaire: Integration Mapping, Business
+Capability Mapping, Risk and Compliance.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common answers. If a module
@@ -47,18 +45,6 @@ After installation, instruct your agent to build the module:
 
 ```
 Build my Application Portfolio Management (APM) module with Semantius.
-```
-
-Add your details to customize the system, for example:
-
-```
-Build my Application Portfolio Management (APM) module with Semantius, with
-license and subscription costs and budget planning per application.
-```
-
-```
-Build my Application Portfolio Management (APM) module with Semantius,
-tracking AI agents and copilots as applications, with owners and costs.
 ```
 
 Your agent checks what already exists on your Semantius instance. We
