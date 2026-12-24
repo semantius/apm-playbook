@@ -14,18 +14,23 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Application Portfolio Management module. The common setup includes
-Application Inventory, Application Costs, Application Assessments,
-Rationalization Planning, Contracts and Renewals.
+Application inventory, Application costs, Contracts and renewals,
+Application responsibilities, Application assessments, Rationalization
+decisions, Software licenses, Integrations between applications, Application
+usage by department.
 
 Common setup entities: Application, Department, Vendor, Application Cost,
-Application Assessment, Assessment Criterion, Assessment Score, Initiative,
-Rationalization Decision, Contract.
+Contract, Application Responsibility, Application Assessment,
+Rationalization Decision, Software License, Application Integration,
+Application Usage.
 
-Also available in the questionnaire: Integration Mapping, Business
-Capability Mapping, Risk and Compliance.
+Also available in the questionnaire: Technology and end of support, Business
+capability map, Data held by applications, Change initiatives and roadmap,
+Requests for new applications, Weighted scoring criteria, Compliance checks,
+Application retirement.
 
 We recommend a short questionnaire first, so the setup fits your
-company. Or your agent can implement the common answers. If a module
+company. Or your agent can implement the common setup. If a module
 like this already exists, it extends it instead of rebuilding.
 
 ## Install
@@ -49,7 +54,7 @@ Build my Application Portfolio Management (APM) module with Semantius.
 
 Your agent checks what already exists on your Semantius instance. We
 recommend a short questionnaire first, so the setup fits your company.
-Or your agent can implement the common answers. Then it shows the
+Or your agent can implement the common setup. Then it shows the
 entity list and builds it. You need a Semantius instance; the free tier is
 enough to start.
 

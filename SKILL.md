@@ -4,11 +4,11 @@ description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
-  Application, Department, Vendor, Application Cost, Application Assessment,
-  Assessment Criterion, Assessment Score, Initiative, Rationalization
-  Decision, Contract. Agent-first system of record: entities, relationships,
-  roles, permissions, rules and business logic, from a data model driven by
-  metadata.
+  Application, Department, Vendor, Application Cost, Contract, Application
+  Responsibility, Application Assessment, Rationalization Decision, Software
+  License, Application Integration, Application Usage. Agent-first system of
+  record: entities, relationships, roles, permissions, rules and business
+  logic, from a data model driven by metadata.
 ---
 
 # APM Playbook
@@ -17,121 +17,110 @@ Build an Application Portfolio Management (APM) module on the
 [Semantius](https://www.semantius.com) operational data platform.
 Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
-exist, build it new. The user's request, in domain-name-only form:
+exist, build it new.
 
-> "Build my Application Portfolio Management (APM) module with Semantius."
-
-Features. The core feature is always included. Common features
-are included in the common setup. Also available features are
-included only when the user chooses them in the questionnaire.
-Every entity, list and platform label belongs to exactly one
-feature, adjusted only by naming rules and by deduplication
-against the user's instance. A conditional entity belongs to its
-feature and is created only when the named modeling answer is
-chosen.
+Features. The core feature is always included. Common features are included
+in the common setup. Also available features are included only when the user
+chooses them in the questionnaire. Every entity and enum belongs to every
+feature that needs it and is built once, when at least one of its features
+is included, adjusted only by naming rules and by deduplication against the
+user's instance.
 
 **Core:**
 
-- Application Inventory. Entities: Application, Department, Vendor.
-  Conditional entities: Department Usage (only when modeling question 1 answer
-  b is chosen). Lists: Application Category, Business Criticality, Hosting
-  Type, Data Classification.
+- Application inventory. Entities: Application, Department, Vendor. Enums:
+  Application Category, Hosting Type.
 
 **Common:**
 
-- Application Costs. Entities: Application Cost. Lists: Cost Category.
-- Application Assessments. Entities: Application Assessment, Assessment
-  Criterion, Assessment Score. Conditional entities: Assessment Response (only
-  when modeling question 2 answer b is chosen).
-- Rationalization Planning. Entities: Initiative, Rationalization Decision.
-  Lists: Disposition.
-- Contracts and Renewals. Entities: Contract. Conditional entities: Contract
-  Line (only when modeling question 3 answer b is chosen).
+- Application costs. Entities: Application Cost. Enums: Cost Type.
+- Contracts and renewals. Entities: Contract, Vendor.
+- Application responsibilities. Entities: Application Responsibility. Enums:
+  Responsibility Role.
+- Application assessments. Entities: Application Assessment.
+- Rationalization decisions. Entities: Rationalization Decision. Enums:
+  Disposition.
+- Software licenses. Entities: Software License.
+- Integrations between applications. Entities: Application Integration.
+  Enums: Integration Method.
+- Application usage by department. Entities: Application Usage, Department.
 
 **Also available:**
 
-- Integration Mapping. Entities: Application Interface, Data Object. Lists:
-  Integration Method.
-- Business Capability Mapping. Entities: Business Capability. Conditional
-  entities: Capability Support (only when modeling question 4 answer b is
-  chosen).
-- Risk and Compliance. Entities: Application Risk, Compliance Requirement.
-  Conditional entities: Compliance Check (only when modeling question 5 answer
-  b is chosen).
+- Technology and end of support. Entities: Technology Component. Enums:
+  Technology Category.
+- Business capability map. Entities: Business Capability.
+- Data held by applications. Entities: Data Object. Enums: Data
+  Classification.
+- Change initiatives and roadmap. Entities: Initiative, Initiative Impact.
+- Requests for new applications. Entities: Application Request, Department.
+- Weighted scoring criteria. Entities: Assessment Criterion, Assessment
+  Score, Application Assessment.
+- Compliance checks. Entities: Compliance Check, Compliance Requirement.
+- Application retirement. Entities: Retirement Plan, Retirement Step.
 
 **On request:**
 
 These features are not part of the setup or the questionnaire. Do not offer
 them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point.
+or later, build it with these entities as the starting point. Reuse the ones
+the module already has.
 
-- Technology Lifecycle. Entities: Technology Component.
-- Application Requests. Entities: Application Request.
-- Business Process Mapping. Entities: Business Process.
+- Application risks. Entities: Application Risk.
+- Regular confirmation of application data. Entities: Inventory
+  Confirmation.
+- Application deployments. Entities: Application Deployment, Location.
+- Assessment rounds. Entities: Application Assessment, Assessment Round.
+- Business process mapping. Entities: Business Process.
+- Owner surveys. Entities: Survey, Survey Answer, Survey Question, Survey
+  Response.
+- Savings tracking. Entities: Rationalization Decision, Savings Item.
+- Technology standards. Entities: Technology Component, Technology
+  Standard.
+- Functions provided by applications. Entities: Application Function.
+- Several approvers per request. Entities: Application Request, Request
+  Approval.
+- Application portfolios. Entities: Application Portfolio.
+- Application usage by location. Entities: Application Usage, Location.
+- Business goals. Entities: Business Goal, Initiative.
+- Cost sharing between departments. Entities: Application Cost, Cost
+  Allocation, Department.
+- Process dependency ratings. Entities: Business Process, Process Support.
+- Retirement checklist templates. Entities: Checklist Step, Retirement
+  Checklist, Retirement Plan, Retirement Step.
+- Technical debt. Entities: Technical Debt Item.
+- Technology replacement dates per application. Entities: Application
+  Technology, Technology Component.
+- Data use per application. Entities: Application Data Use, Data Object.
+- Portfolio scenarios. Entities: Portfolio Scenario, Scenario Change.
 
-Similar products: Ardoq, BlueDolphin, Essential, OrbusInfinity, SAP LeanIX,
-ServiceNow Enterprise Architecture.
+**Related domains:**
+
+These are separate systems next to this one, not part of this module, each
+with the entities it shares with this playbook. A shared entity may already
+exist on the instance, also under another name: look for it first and link
+to it.
+
+- IT Service Management (Application, Department, Location)
+- Software Asset Management (Application, Contract, Software License,
+  Vendor)
+- Project Portfolio Management
+- Procurement and Contract Management (Contract, Software License, Vendor)
+- Accounting and Finance (Contract, Department, Vendor)
+- Governance, Risk and Compliance (Application)
+- Enterprise Architecture
+- Identity and Access Management (Application)
+- IT Financial Management (Department, Vendor)
+
+Similar products: Ardoq, Essential, OrbusInfinity, SAP LeanIX, BlueDolphin,
+ServiceNow Enterprise Architecture, Avolution ABACUS, LUY.
 
 **Notes (modeling facts the build applies):**
 
-- Application names its business owner and its technical owner in two
-  fields. There is no separate entity for application owners.
-- Application Assessment carries its assessment date, which shows the round
-  it belongs to. There is no separate entity for assessment rounds.
-- Department is a shared reference entity owned by Human Resources. Vendor
-  and Contract are shared reference entities owned by Procurement.
-  Compliance Requirement is a shared reference entity owned by Governance,
-  Risk and Compliance. Reuse each one when it is present, create it when it
-  is absent, and link to it.
-- Application is a shared reference entity owned by Application Portfolio
-  Management. Other domains, such as IT Service Management and Software
-  Asset Management, link to it.
-- GLBA Safeguards Rule, United States, for non-bank financial institutions
-  under FTC jurisdiction: identify the systems, data and staff that handle
-  customer information and manage them by their importance and risk. For
-  these organizations, Application must record its owners, business
-  criticality and data sensitivity.
-- NYDFS cybersecurity regulation, for financial services companies licensed
-  in New York, in effect since November 1, 2025: keep a documented inventory
-  of information systems with owner, location, sensitivity, support end date
-  and recovery time. For these organizations, Application must have a field
-  for each of these.
-- HIPAA Security Rule, United States, for health care providers, health
-  plans and their business associates: assess the risks to electronic health
-  information in every system that holds it and keep the documentation. For
-  these organizations, Application must record whether it holds electronic
-  health information.
-- SOX Section 404, United States, for companies that report to the SEC:
-  management assesses internal control over financial reporting each year,
-  which needs to know the applications that feed financial reports. For
-  these organizations, Application must record whether it feeds financial
-  reports.
-- Each application has one entry, whatever number of installations it has.
-  Hosting and version are fields on Application.
-- Each Application Assessment belongs to exactly one Application and is
-  deleted with it.
-- One shared set of Assessment Criteria applies to every Application
-  Assessment.
-- Each Application Cost belongs to one Application.
-- Application Cost holds the planned and the actual amount in the same
-  entry.
-- Application Cost holds the full amount for the application and is not
-  divided among departments.
-- Each Rationalization Decision belongs to exactly one Application. It holds
-  the disposition, reason, target date and replacement application.
-- There is one current plan. Rationalization Decisions are not grouped into
-  alternative scenarios.
-- Initiative links directly to the Applications it affects. What happens to
-  each application and by when is on its Rationalization Decision.
-- Application Interface has its own list and is not a child of an
-  Application.
-- Each Application Interface links to one source Application and one target
-  Application.
-- Application Interface links directly to the Data Objects it moves.
-  Direction and frequency are fields on Application Interface.
-- Application links directly to the Data Objects it holds. Data Object names
-  its system of record in a field.
-- Application Risk has its own list and links to one or more Applications.
+- Application records the place where it runs (New York financial services
+  cybersecurity rule).
+- Application records where its data is archived after retirement and until
+  when it is kept (tax record rules).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -190,141 +179,51 @@ up front.
    twin. Inspect existing entities (users, departments, people)
    and reuse them through the companion skill's deduplication.
 
-3. **Questionnaire or common answers.** The features above and the
-   modeling questions below decide the scope. Fields, lifecycle
+3. **Questionnaire or common setup.** The features above decide the
+   scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
    left to the companion skill. Do not present entities,
    relationships, states, cardinalities or roles before this step.
    The companion skill shows the decided entity list once, before
    anything is created.
 
-   First read the initial request against the features and modeling
-   questions below. A feature or modeling choice the request already
-   answers, in either direction, is taken as answered and is not asked
-   again.
+   First read the initial request against the features above. A feature the
+   request already asks for or rules out is taken as answered and is not
+   asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common answers now."
+   fits your company. Or we can implement the common setup now."
 
-   If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Application Costs, Application
-   Assessments, Rationalization Planning, Contracts and Renewals), apply any
-   feature choices already named in the request, and use the default
-   modeling answers for included features. Also available features
-   (Integration Mapping, Business Capability Mapping, Risk and Compliance)
-   are included only when the request or questionnaire chooses them.
+   If the user chooses the common setup, or gives no preference, include the
+   core feature and the common features (Application costs, Contracts and
+   renewals, Application responsibilities, Application assessments,
+   Rationalization decisions, Software licenses, Integrations between
+   applications, Application usage by department), and apply any feature
+   choices already named in the request. Also available features (Technology
+   and end of support, Business capability map, Data held by applications,
+   Change initiatives and roadmap, Requests for new applications, Weighted
+   scoring criteria, Compliance checks, Application retirement) are included
+   only when the request or questionnaire chooses them.
 
-   If the user chooses the questionnaire, ask one bundled optional-features
-   question listing every optional feature with the entities it holds, the
-   common features marked as common. The core feature is always included and
-   is not listed. Take the answer in one reply: "all", "none", "common", or
-   the features the user wants. With one optional feature, ask in the
-   singular. An included feature brings all its entities, lists and platform
-   labels. Its conditional entities are created only when the named modeling
-   answer is chosen. A feature that is not included brings none of them.
+   If the user chooses the questionnaire, ask which features to include, in
+   two messages. The core feature is always included and is not listed. List
+   the common features with the entities each holds, say "We recommend
+   including all of these" and ask whether the user wants them all. The
+   reply is "all", "none" or the features the user wants. After the answer,
+   list the also available features the same way, without a recommendation,
+   and ask "Do you want any of these too?" The reply is "none", "all" or the
+   features the user wants. With one feature in a list, ask in the singular.
+   An included feature brings all its entities and enums. A feature that is
+   not included brings none of them. An entity that an included feature also
+   has is still built.
 
-   Then ask the modeling questions below one per message, in list order: the
-   question, the line under it when there is one, and the texts of its
-   lettered answers in the same message, never their Builds lines, then wait
-   for the answer before the next. Skip a modeling question when its feature
-   was not included. Never ask for reply codes.
-
-   **Modeling question 1: Do you need to know how many people use an
-   application in each department and how important it is there?**
-
-   - **a.** No, just which departments use it
-
-     Builds: Application links directly to the Departments that use it; no
-     linking entity is added.
-
-   - **b.** Yes, for each department
-
-     Builds: Adds Department Usage between Application and Department, with
-     number of users and importance.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 2: Do the business owner and the technical owner fill
-   in one assessment together?**
-
-   Choose separate answers if you want to see where the two disagree.
-
-   - **a.** Yes, one shared assessment
-
-     Builds: Application Assessment has many Assessment Scores; all scores
-     sit on the one assessment.
-
-   - **b.** No, each answers separately
-
-     Builds: Adds Assessment Response per person, with its own status, under
-     Application Assessment; Assessment Scores belong to the response.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 3: Do you track quantity, price and dates separately
-   for each application on a contract?**
-
-   Separate tracking helps when one contract covers several applications
-   with different terms.
-
-   - **a.** No, just which applications it covers
-
-     Builds: Contract links directly to the Applications it covers; no
-     linking entity is added.
-
-   - **b.** Yes, for each application
-
-     Builds: Adds Contract Line between Contract and Application, with
-     quantity, price and dates.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 4: Do you rate how well an application supports each
-   business capability?**
-
-   Ask only if Business Capability Mapping is included.
-
-   A business capability is something your organization does, such as hiring
-   or billing.
-
-   - **a.** No, just which ones it supports
-
-     Builds: Application links directly to the Business Capabilities it
-     supports; no linking entity is added.
-
-   - **b.** Yes, with a rating for each
-
-     Builds: Adds Capability Support between Application and Business
-     Capability, with fit rating, importance and dates.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 5: Do you check and document whether each application
-   meets the rules that apply to it?**
-
-   Ask only if Risk and Compliance is included.
-
-   Choose the checks if auditors or customers ask you for proof.
-
-   - **a.** No, just which rules apply
-
-     Builds: Application links directly to the Compliance Requirements that
-     apply to it; no linking entity is added.
-
-   - **b.** Yes, with status, date and evidence
-
-     Builds: Adds Compliance Check between Application and Compliance
-     Requirement, with status, date and evidence.
-
-   **a** is the common answer and applies if you don't answer.
-
-   After the questionnaire or common answers, do not ask a second scope
+   After the questionnaire or the common setup, do not ask a second scope
    question.
 
 4. **Build** per the companion skill, as module
    "Application Portfolio Management" with slug `apm`, exactly
    that name and slug, so the next run's check finds it. The
-   decided entity list, adjusted by the modeling answers, is the
+   entity list of the included features is the
    decided scope. Hand it over as decided. Confirm it with the
    user as yes, or add, drop or rename. Never ask all-entities
    versus core-entities. That re-decides scope the user already
