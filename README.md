@@ -15,17 +15,20 @@ records, rules and permissions are yours.
 
 A working Application Portfolio Management module. The common setup includes
 Application inventory, Application assessments, Application cost tracking,
-Contracts and renewals, Application owners and roles, Rationalization
-decisions, Application integrations, Business capability mapping.
+Rationalization decisions, Contracts and renewals, Responsibility
+assignments, Application interfaces, Department usage, Application roadmap,
+New application requests, Business capability mapping, Technology and end of
+support.
 
 Common setup entities: Application, Department, Vendor, Application
-Assessment, Application Cost, Contract, Application Owner, Rationalization
-Decision, Application Interface, Business Capability.
+Assessment, Application Cost, Rationalization Decision, Vendor Contract,
+Application Responsibility, Employee, Application Interface, Department Use,
+Planned Application Change, Application Request, Business Capability,
+Technology Component.
 
-Also available in the questionnaire: Application roadmap, License tracking,
-Technology and end of support, Department use of applications, Application
-retirement, Data held by applications, New application requests, Weighted
-scoring criteria.
+Also available in the questionnaire: Application retirement, Application
+data mapping, Weighted scoring criteria, License and subscription tracking,
+Application compliance reviews, Application risks, Portfolio review rounds.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

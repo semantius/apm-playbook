@@ -5,10 +5,11 @@ description: >-
   for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
   Application, Department, Vendor, Application Assessment, Application Cost,
-  Contract, Application Owner, Rationalization Decision, Application
-  Interface, Business Capability. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  Rationalization Decision, Vendor Contract, Application Responsibility,
+  Employee, Application Interface, Department Use, Planned Application Change,
+  Application Request, Business Capability, Technology Component. Agent-first
+  system of record: entities, relationships, roles, permissions, rules and
+  business logic, from a data model driven by metadata.
 ---
 
 # APM Playbook
@@ -19,46 +20,50 @@ Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
 exist, build it new.
 
-Features. The core feature is always included. Common features are included
-in the common setup. Also available features are included only when the user
-chooses them in the questionnaire. Every entity and enum belongs to every
-feature that needs it and is built once, when at least one of its features
-is included, adjusted only by naming rules and by deduplication against the
-user's instance.
+Features. The core features are always included. Common features are
+included in the common setup. Also available features are included only when
+the user chooses them in the questionnaire. Every entity and enum belongs to
+every feature that needs it and is built once, when at least one of its
+features is included, adjusted only by naming rules and by deduplication
+against the user's instance.
 
 **Core:**
 
 - Application inventory. Entities: Application, Department, Vendor. Enums:
   Application Category, Hosting Type.
-
-**Common:**
-
 - Application assessments. Entities: Application Assessment.
 - Application cost tracking. Entities: Application Cost. Enums: Cost
   Category.
-- Contracts and renewals. Entities: Contract, Vendor.
-- Application owners and roles. Entities: Application Owner. Enums: Owner
-  Role.
 - Rationalization decisions. Entities: Rationalization Decision. Enums:
   Disposition.
-- Application integrations. Entities: Application Interface. Enums:
+
+**Common:**
+
+- Contracts and renewals. Entities: Vendor Contract, Vendor.
+- Responsibility assignments. Entities: Application Responsibility,
+  Employee. Enums: Responsibility Role.
+- Application interfaces. Entities: Application Interface. Enums:
   Integration Method.
+- Department usage. Entities: Department Use, Department.
+- Application roadmap. Entities: Planned Application Change.
+- New application requests. Entities: Application Request, Department.
 - Business capability mapping. Entities: Business Capability.
+- Technology and end of support. Entities: Technology Component, Vendor.
+  Enums: Technology Category.
 
 **Also available:**
 
-- Application roadmap. Entities: Change Initiative, Planned Application
-  Change.
-- License tracking. Entities: Software License, Vendor.
-- Technology and end of support. Entities: Technology Component, Vendor.
-  Enums: Technology Category.
-- Department use of applications. Entities: Department Use, Department.
 - Application retirement. Entities: Retirement Plan.
-- Data held by applications. Entities: Application Data Use, Data Object.
+- Application data mapping. Entities: Application Data Use, Data Object.
   Enums: Data Classification.
-- New application requests. Entities: Application Request, Department.
 - Weighted scoring criteria. Entities: Assessment Criterion, Assessment
   Score, Application Assessment.
+- License and subscription tracking. Entities: Software License.
+- Application compliance reviews. Entities: Compliance Requirement,
+  Compliance Review.
+- Application risks. Entities: Application Risk. Enums: Risk Category.
+- Portfolio review rounds. Entities: Assessment Request, Portfolio Review,
+  Application Assessment.
 
 **Automations and requirements (not part of the build):**
 
@@ -71,19 +76,19 @@ during the build. Step 5 writes them down for the user.
 
 - Application cost tracking: integration, get actual spending from the
   accounting system.
-- Application roadmap: integration, get projects with dates and status
-  from the project management tool.
-- License tracking: integration, take seats in use from the applications
-  or the software asset tool.
+- New application requests: automation, when a request is approved, create
+  the application in the inventory.
 - Technology and end of support: integration, take over versions and
   end-of-support dates from a technology catalog or the asset management
   tool.
 - Application retirement: automation, when a retirement is finished, set
   the application to retired.
-- New application requests: automation, when a request is approved, create
-  the application in the inventory.
 - Weighted scoring criteria: automation, when criterion scores change,
   work out the weighted total of the assessment.
+- License and subscription tracking: integration, take seats in use from
+  the applications or the software asset tool.
+- Portfolio review rounds: automation, when a review round starts, create
+  a review item for each application in its scope.
 
 **On request:**
 
@@ -92,49 +97,53 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Employee records. Entities: Department, Employee.
 - Criticality and recovery reviews. Entities: Criticality Review.
-- Application discovery. Entities: Discovered Application.
-- Application risks. Entities: Application Risk.
-- Compliance by application. Entities: Compliance Check, Compliance
-  Requirement.
+- Savings tracking. Entities: Rationalization Decision, Savings Item.
+- Unlisted application discovery. Entities: Discovered Application.
+- Application budgets. Entities: Application Budget, Application Cost.
+- Modernization initiatives. Entities: Modernization Initiative, Planned
+  Application Change.
+- AI systems in use. Entities: AI System.
 - Overlap review. Entities: Overlap Group.
 - Usage measurement. Entities: Usage Measurement.
-- Business process mapping. Entities: Business Process.
-- Owner confirmations. Entities: Application Confirmation.
-- AI use in applications. Entities: AI System.
-- Application budgets. Entities: Application Budget, Application Cost.
-- Application deployments. Entities: Application Deployment, Location.
 - Application surveys. Entities: Application Survey, Survey Answer, Survey
   Question, Survey Response.
-- Assessment rounds. Entities: Application Assessment, Assessment Request,
-  Assessment Round.
-- Multi-step request approvals. Entities: Application Request, Request
-  Approval.
-- Project tracking for application changes. Entities: Planned Application
-  Change, Project.
-- Savings tracking. Entities: Rationalization Decision, Savings Item.
-- Technology standards. Entities: Technology Component, Technology
-  Standard.
+- Inventory data reviews. Entities: Data Review.
+- Business process mapping. Entities: Business Process.
 - Cost allocation to departments. Entities: Application Cost, Cost
   Allocation, Department.
+- Deployment tracking. Entities: Application Deployment, Location.
 - Application portfolios. Entities: Application Portfolio.
-- Business goals. Entities: Business Goal.
-- Capability fit ratings. Entities: Business Capability, Capability Fit.
+- Multi-step request approvals. Entities: Application Request, Request
+  Approval.
+- Business objectives. Entities: Business Objective.
 - Technical debt tracking. Entities: Technical Debt Item.
-- Application functions. Entities: Application Function, Function
-  Coverage.
-- Architecture decisions. Entities: Architecture Decision.
+- Technology standards. Entities: Technology Component, Technology
+  Standard.
 - Retirement checklists. Entities: Checklist Item, Retirement Checklist,
   Retirement Plan, Retirement Step.
+- Application module tracking. Entities: Application Module.
+- Archived data tracking. Entities: Archived Data Set.
+- Contract line items. Entities: Contract Line, Vendor, Vendor Contract.
+- Replacement comparison. Entities: Replacement Option, Vendor.
+- Application functions. Entities: Application Function.
+- Architecture decision records. Entities: Architecture Decision.
+- Capability fit ratings. Entities: Business Capability, Capability Fit.
+- Target-state scenarios. Entities: Portfolio Scenario, Scenario Change.
 - Technology requests. Entities: Technology Request.
-- Technology use details. Entities: Application Technology, Technology
-  Component.
-- Process dependence ratings. Entities: Business Process, Process Support.
-- Portfolio scenarios. Entities: Portfolio Scenario, Scenario Change.
-- Scoring profiles by application type. Entities: Application Assessment,
-  Assessment Criterion, Assessment Score, Profile Criterion, Scoring
-  Profile.
+- Scoring profiles. Entities: Application Assessment, Assessment
+  Criterion, Assessment Score, Profile Criterion, Scoring Profile.
+- Function coverage ratings. Entities: Application Function, Function
+  Coverage.
+- Objective contribution ratings. Entities: Business Objective, Objective
+  Support.
+- Process dependency ratings. Entities: Business Process, Process Mapping.
+- Projects behind planned changes. Entities: Planned Application Change,
+  Project.
+- Technology standard exceptions. Entities: Standards Exception,
+  Technology Component, Technology Standard.
+- Technology use per application. Entities: Application Technology,
+  Technology Component.
 
 **Related domains:**
 
@@ -145,28 +154,28 @@ to it.
 
 - IT Service Management (Application, Department, Employee, Location,
   Vendor)
-- Software Asset Management (Application, Contract, Location, Vendor)
-- Accounting (Contract, Department, Vendor)
-- Procurement (Contract, Department, Employee, Vendor)
+- Software Asset Management (Application, Vendor, Vendor Contract)
+- Accounting and Accounts Payable (Department, Vendor, Vendor Contract)
+- Procurement (Department, Employee, Vendor, Vendor Contract)
 - Project Portfolio Management (Employee, Project)
 - Governance, Risk and Compliance (Application, Business Process,
   Compliance Requirement)
 - Enterprise Architecture Management (Business Process, Project)
 - Third-Party Risk Management (Application, Business Process, Compliance
-  Requirement, Contract, Vendor)
+  Requirement, Vendor, Vendor Contract)
 - Identity and Access Management (Application)
-- IT Financial Management (Contract, Department, Project, Vendor)
+- IT Financial Management (Department, Project, Vendor, Vendor Contract)
 
 Similar products: Ardoq, OrbusInfinity, SAP LeanIX, ServiceNow Enterprise
 Architecture, BlueDolphin, ABACUS, Bizzdesign Hopex, Essential.
 
 **Notes (modeling facts the build applies):**
 
-- Application records its location, data sensitivity, end-of-support date
-  and the date its entry was last checked (New York financial services
-  cybersecurity rule).
-- Application records whether financial reporting relies on it
-  (Sarbanes-Oxley Act).
+- Application and Business Capability are linked many to many.
+- Application and Technology Component are linked many to many.
+- Application and Vendor Contract are linked many to many.
+- Application records its location and the date its entry was last confirmed
+  (New York financial services cybersecurity rule).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -240,25 +249,25 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Employee records, Criticality and recovery reviews, Application
-   discovery, Application risks, Compliance by application and 26 more. Just
-   ask if you want to see the full list." This is information, not a
+   Criticality and recovery reviews, Savings tracking, Unlisted application
+   discovery, Application budgets, Modernization initiatives and 30 more.
+   Just ask if you want to see the full list." This is information, not a
    question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core feature and the common features (Application assessments,
-   Application cost tracking, Contracts and renewals, Application owners and
-   roles, Rationalization decisions, Application integrations, Business
-   capability mapping), and apply any feature choices already named in the
-   request. Also available features (Application roadmap, License tracking,
-   Technology and end of support, Department use of applications,
-   Application retirement, Data held by applications, New application
-   requests, Weighted scoring criteria) are included only when the request
-   or questionnaire chooses them.
+   core features and the common features (Contracts and renewals,
+   Responsibility assignments, Application interfaces, Department usage,
+   Application roadmap, New application requests, Business capability
+   mapping, Technology and end of support), and apply any feature choices
+   already named in the request. Also available features (Application
+   retirement, Application data mapping, Weighted scoring criteria, License
+   and subscription tracking, Application compliance reviews, Application
+   risks, Portfolio review rounds) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
-   two messages. The core feature is always included and is not listed. List
-   the common features with the entities each holds, say "We recommend
+   two messages. The core features are always included and are not listed.
+   List the common features with the entities each holds, say "We recommend
    including all of these" and ask whether the user wants them all. The
    reply is "all", "none" or the features the user wants. After the answer,
    list the also available features the same way, without a recommendation,
