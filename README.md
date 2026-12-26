@@ -2,7 +2,7 @@
 
 Free Application Portfolio Management (APM) playbook skill: give it to Meta
 Muse, Grok Bot or Claude Code and your agent builds it for you: Application,
-Department, Vendor, Application Cost, and more.
+Department, Vendor, Application Assessment, and more.
 
 See every application you run, score what it is worth, and decide what to
 keep, fix, or retire. Your agent builds it as a module on
@@ -14,20 +14,18 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Application Portfolio Management module. The common setup includes
-Application inventory, Application costs, Contracts and renewals,
-Application responsibilities, Application assessments, Rationalization
-decisions, Software licenses, Integrations between applications, Application
-usage by department.
+Application inventory, Application assessments, Application cost tracking,
+Contracts and renewals, Application owners and roles, Rationalization
+decisions, Application integrations, Business capability mapping.
 
-Common setup entities: Application, Department, Vendor, Application Cost,
-Contract, Application Responsibility, Application Assessment,
-Rationalization Decision, Software License, Application Integration,
-Application Usage.
+Common setup entities: Application, Department, Vendor, Application
+Assessment, Application Cost, Contract, Application Owner, Rationalization
+Decision, Application Interface, Business Capability.
 
-Also available in the questionnaire: Technology and end of support, Business
-capability map, Data held by applications, Change initiatives and roadmap,
-Requests for new applications, Weighted scoring criteria, Compliance checks,
-Application retirement.
+Also available in the questionnaire: Application roadmap, License tracking,
+Technology and end of support, Department use of applications, Application
+retirement, Data held by applications, New application requests, Weighted
+scoring criteria.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Application Portfolio Management";
 const MODULE_SLUG = "apm";
-const KEY_ENTITIES: string[] = ["Application","Department","Vendor","Application Cost","Contract","Application Responsibility","Application Assessment","Rationalization Decision","Software License","Application Integration","Application Usage","Technology Component","Business Capability","Data Object","Initiative","Initiative Impact","Application Request","Assessment Criterion","Assessment Score","Compliance Check","Compliance Requirement","Retirement Plan","Retirement Step"];
+const KEY_ENTITIES: string[] = ["Application","Department","Vendor","Application Assessment","Application Cost","Contract","Application Owner","Rationalization Decision","Application Interface","Business Capability","Change Initiative","Planned Application Change","Software License","Technology Component","Department Use","Retirement Plan","Application Data Use","Data Object","Application Request","Assessment Criterion","Assessment Score"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

@@ -4,11 +4,11 @@ description: >-
   Build a free Application Portfolio Management (APM) module on Semantius. Use
   for requests to build an APM, application portfolio, application
   rationalization or app portfolio system, in any wording. Typical entities:
-  Application, Department, Vendor, Application Cost, Contract, Application
-  Responsibility, Application Assessment, Rationalization Decision, Software
-  License, Application Integration, Application Usage. Agent-first system of
-  record: entities, relationships, roles, permissions, rules and business
-  logic, from a data model driven by metadata.
+  Application, Department, Vendor, Application Assessment, Application Cost,
+  Contract, Application Owner, Rationalization Decision, Application
+  Interface, Business Capability. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # APM Playbook
@@ -33,66 +33,108 @@ user's instance.
 
 **Common:**
 
-- Application costs. Entities: Application Cost. Enums: Cost Type.
-- Contracts and renewals. Entities: Contract, Vendor.
-- Application responsibilities. Entities: Application Responsibility. Enums:
-  Responsibility Role.
 - Application assessments. Entities: Application Assessment.
+- Application cost tracking. Entities: Application Cost. Enums: Cost
+  Category.
+- Contracts and renewals. Entities: Contract, Vendor.
+- Application owners and roles. Entities: Application Owner. Enums: Owner
+  Role.
 - Rationalization decisions. Entities: Rationalization Decision. Enums:
   Disposition.
-- Software licenses. Entities: Software License.
-- Integrations between applications. Entities: Application Integration.
-  Enums: Integration Method.
-- Application usage by department. Entities: Application Usage, Department.
+- Application integrations. Entities: Application Interface. Enums:
+  Integration Method.
+- Business capability mapping. Entities: Business Capability.
 
 **Also available:**
 
-- Technology and end of support. Entities: Technology Component. Enums:
-  Technology Category.
-- Business capability map. Entities: Business Capability.
-- Data held by applications. Entities: Data Object. Enums: Data
-  Classification.
-- Change initiatives and roadmap. Entities: Initiative, Initiative Impact.
-- Requests for new applications. Entities: Application Request, Department.
+- Application roadmap. Entities: Change Initiative, Planned Application
+  Change.
+- License tracking. Entities: Software License, Vendor.
+- Technology and end of support. Entities: Technology Component, Vendor.
+  Enums: Technology Category.
+- Department use of applications. Entities: Department Use, Department.
+- Application retirement. Entities: Retirement Plan.
+- Data held by applications. Entities: Application Data Use, Data Object.
+  Enums: Data Classification.
+- New application requests. Entities: Application Request, Department.
 - Weighted scoring criteria. Entities: Assessment Criterion, Assessment
   Score, Application Assessment.
-- Compliance checks. Entities: Compliance Check, Compliance Requirement.
-- Application retirement. Entities: Retirement Plan, Retirement Step.
+
+**Automations and requirements (not part of the build):**
+
+What has to happen besides people entering records. An integration brings
+data from another system or sends it there. An automation repeats, or
+follows from a change in another record. A feature with either works without
+it, with records entered by hand. A requirement is a tool that Semantius
+does not have, and without it the feature does nothing. Set none of them up
+during the build. Step 5 writes them down for the user.
+
+- Application cost tracking: integration, get actual spending from the
+  accounting system.
+- Application roadmap: integration, get projects with dates and status
+  from the project management tool.
+- License tracking: integration, take seats in use from the applications
+  or the software asset tool.
+- Technology and end of support: integration, take over versions and
+  end-of-support dates from a technology catalog or the asset management
+  tool.
+- Application retirement: automation, when a retirement is finished, set
+  the application to retired.
+- New application requests: automation, when a request is approved, create
+  the application in the inventory.
+- Weighted scoring criteria: automation, when criterion scores change,
+  work out the weighted total of the assessment.
 
 **On request:**
 
-These features are not part of the setup or the questionnaire. Do not offer
-them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point. Reuse the ones
-the module already has.
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
 
+- Employee records. Entities: Department, Employee.
+- Criticality and recovery reviews. Entities: Criticality Review.
+- Application discovery. Entities: Discovered Application.
 - Application risks. Entities: Application Risk.
-- Regular confirmation of application data. Entities: Inventory
-  Confirmation.
-- Application deployments. Entities: Application Deployment, Location.
-- Assessment rounds. Entities: Application Assessment, Assessment Round.
+- Compliance by application. Entities: Compliance Check, Compliance
+  Requirement.
+- Overlap review. Entities: Overlap Group.
+- Usage measurement. Entities: Usage Measurement.
 - Business process mapping. Entities: Business Process.
-- Owner surveys. Entities: Survey, Survey Answer, Survey Question, Survey
-  Response.
+- Owner confirmations. Entities: Application Confirmation.
+- AI use in applications. Entities: AI System.
+- Application budgets. Entities: Application Budget, Application Cost.
+- Application deployments. Entities: Application Deployment, Location.
+- Application surveys. Entities: Application Survey, Survey Answer, Survey
+  Question, Survey Response.
+- Assessment rounds. Entities: Application Assessment, Assessment Request,
+  Assessment Round.
+- Multi-step request approvals. Entities: Application Request, Request
+  Approval.
+- Project tracking for application changes. Entities: Planned Application
+  Change, Project.
 - Savings tracking. Entities: Rationalization Decision, Savings Item.
 - Technology standards. Entities: Technology Component, Technology
   Standard.
-- Functions provided by applications. Entities: Application Function.
-- Several approvers per request. Entities: Application Request, Request
-  Approval.
-- Application portfolios. Entities: Application Portfolio.
-- Application usage by location. Entities: Application Usage, Location.
-- Business goals. Entities: Business Goal, Initiative.
-- Cost sharing between departments. Entities: Application Cost, Cost
+- Cost allocation to departments. Entities: Application Cost, Cost
   Allocation, Department.
-- Process dependency ratings. Entities: Business Process, Process Support.
-- Retirement checklist templates. Entities: Checklist Step, Retirement
-  Checklist, Retirement Plan, Retirement Step.
-- Technical debt. Entities: Technical Debt Item.
-- Technology replacement dates per application. Entities: Application
-  Technology, Technology Component.
-- Data use per application. Entities: Application Data Use, Data Object.
+- Application portfolios. Entities: Application Portfolio.
+- Business goals. Entities: Business Goal.
+- Capability fit ratings. Entities: Business Capability, Capability Fit.
+- Technical debt tracking. Entities: Technical Debt Item.
+- Application functions. Entities: Application Function, Function
+  Coverage.
+- Architecture decisions. Entities: Architecture Decision.
+- Retirement checklists. Entities: Checklist Item, Retirement Checklist,
+  Retirement Plan, Retirement Step.
+- Technology requests. Entities: Technology Request.
+- Technology use details. Entities: Application Technology, Technology
+  Component.
+- Process dependence ratings. Entities: Business Process, Process Support.
 - Portfolio scenarios. Entities: Portfolio Scenario, Scenario Change.
+- Scoring profiles by application type. Entities: Application Assessment,
+  Assessment Criterion, Assessment Score, Profile Criterion, Scoring
+  Profile.
 
 **Related domains:**
 
@@ -101,26 +143,30 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- IT Service Management (Application, Department, Location)
-- Software Asset Management (Application, Contract, Software License,
+- IT Service Management (Application, Department, Employee, Location,
   Vendor)
-- Project Portfolio Management
-- Procurement and Contract Management (Contract, Software License, Vendor)
-- Accounting and Finance (Contract, Department, Vendor)
-- Governance, Risk and Compliance (Application)
-- Enterprise Architecture
+- Software Asset Management (Application, Contract, Location, Vendor)
+- Accounting (Contract, Department, Vendor)
+- Procurement (Contract, Department, Employee, Vendor)
+- Project Portfolio Management (Employee, Project)
+- Governance, Risk and Compliance (Application, Business Process,
+  Compliance Requirement)
+- Enterprise Architecture Management (Business Process, Project)
+- Third-Party Risk Management (Application, Business Process, Compliance
+  Requirement, Contract, Vendor)
 - Identity and Access Management (Application)
-- IT Financial Management (Department, Vendor)
+- IT Financial Management (Contract, Department, Project, Vendor)
 
-Similar products: Ardoq, Essential, OrbusInfinity, SAP LeanIX, BlueDolphin,
-ServiceNow Enterprise Architecture, Avolution ABACUS, LUY.
+Similar products: Ardoq, OrbusInfinity, SAP LeanIX, ServiceNow Enterprise
+Architecture, BlueDolphin, ABACUS, Bizzdesign Hopex, Essential.
 
 **Notes (modeling facts the build applies):**
 
-- Application records the place where it runs (New York financial services
+- Application records its location, data sensitivity, end-of-support date
+  and the date its entry was last checked (New York financial services
   cybersecurity rule).
-- Application records where its data is archived after retirement and until
-  when it is kept (tax record rules).
+- Application records whether financial reporting relies on it
+  (Sarbanes-Oxley Act).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -182,28 +228,33 @@ up front.
 3. **Questionnaire or common setup.** The features above decide the
    scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
    First read the initial request against the features above. A feature the
    request already asks for or rules out is taken as answered and is not
    asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common setup now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   Employee records, Criticality and recovery reviews, Application
+   discovery, Application risks, Compliance by application and 26 more. Just
+   ask if you want to see the full list." This is information, not a
+   question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core feature and the common features (Application costs, Contracts and
-   renewals, Application responsibilities, Application assessments,
-   Rationalization decisions, Software licenses, Integrations between
-   applications, Application usage by department), and apply any feature
-   choices already named in the request. Also available features (Technology
-   and end of support, Business capability map, Data held by applications,
-   Change initiatives and roadmap, Requests for new applications, Weighted
-   scoring criteria, Compliance checks, Application retirement) are included
-   only when the request or questionnaire chooses them.
+   core feature and the common features (Application assessments,
+   Application cost tracking, Contracts and renewals, Application owners and
+   roles, Rationalization decisions, Application integrations, Business
+   capability mapping), and apply any feature choices already named in the
+   request. Also available features (Application roadmap, License tracking,
+   Technology and end of support, Department use of applications,
+   Application retirement, Data held by applications, New application
+   requests, Weighted scoring criteria) are included only when the request
+   or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core feature is always included and is not listed. List
@@ -238,3 +289,19 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `apm-automations-requirements.md` for the
+   included features listed under "Automations and requirements", in the
+   folder you work in, or hand it to the user as a file when there is none.
+   For each one: the kind, what has to happen, which entities it writes to,
+   how the work is done by hand until then, and what is to be decided (the
+   tool, the connection, how often). Set nothing up and ask nothing. When no
+   included feature is listed there, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without the integrations and automations.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
